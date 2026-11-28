@@ -1,0 +1,189 @@
+/* ==========================================================
+   Index Page Styles - Split Hero, Glass Carousel, About & Map
+   ========================================================== */
+
+.hero-split-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    min-height: 65vh;
+    margin-bottom: 60px;
+}
+
+.hero-left-content {
+    flex: 1;
+}
+
+.hero-left-content h1 {
+    font-size: 3.8rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+
+.hero-left-content p {
+    font-size: 1.15rem;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 30px;
+    line-height: 1.5;
+    max-width: 500px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.hero-right-glass-panel,
+.info-map-section {
+    background: rgba(20, 25, 20, 0.4) !important;
+    backdrop-filter: blur(25px) !important;
+    -webkit-backdrop-filter: blur(25px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 24px !important;
+    padding: 40px !important;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5) !important;
+}
+
+.hero-right-glass-panel {
+    flex: 1;
+    max-height: 480px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.carousel-book-card {
+    display: none;
+    align-items: center;
+    gap: 24px;
+    animation: fadeIn 0.4s ease-in-out;
+    width: 100%;
+}
+
+.carousel-book-card.active {
+    display: flex;
+}
+
+.carousel-book-card img {
+    width: 100px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.carousel-book-info h4 {
+    color: #ffffff !important;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.carousel-book-info p {
+    color: rgba(255, 255, 255, 0.75) !important;
+    font-size: 1rem;
+    margin: 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.about-integrated-row {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 40px 0 60px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 40px;
+}
+
+.about-integrated-text {
+    flex: 1.25;
+    min-width: 0;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 16px;
+}
+
+.about-integrated-text h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 18px;
+    letter-spacing: -0.02em;
+}
+
+.about-integrated-text h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+.about-integrated-text p {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 12px;
+}
+
+.about-integrated-text::-webkit-scrollbar {
+    width: 6px;
+}
+
+.about-integrated-text::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+}
+
+.about-integrated-media {
+    flex: 0.95;
+    min-width: 0;
+}
+
+.about-integrated-media img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 18px;
+    display: block;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+.info-map-section {
+    margin-bottom: 40px;
+}
+
+.info-map-section h2,
+.info-map-section p,
+.info-map-section strong {
+    color: #ffffff !important;
+}
+
+.info-map-section .text-muted {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+#map {
+    height: 350px !important;
+    width: 100% !important;
+    border-radius: 12px;
+    margin-top: 20px;
+    z-index: 1;
+}
