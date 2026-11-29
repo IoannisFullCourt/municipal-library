@@ -78,7 +78,7 @@ INSERT INTO `books` (`id`, `title`, `author`, `isbn`, `category`, `image_path`, 
     (5,  'Clear Thinking', 'Shane Parrish', '9780593654453', 'Personal Development', 'assets/images/book5.png', 'available'),
     (6,  'The Psychology of Money', 'Morgan Housel', '9780857197689', 'Finance', 'assets/images/book6.png', 'available'),
 
-    (7,  'Deep Finance', 'Glenn Hopper', '9780000000011', 'Finance', 'assets/images/book7.png', 'available'),
+    (7,  'Deep Finance', 'Glenn Hopper', '9781637350270', 'Finance', 'assets/images/book7.png', 'available'),
     (8,  'The Finance Book', 'Stuart Kirk', '9781789660521', 'Finance', 'assets/images/book8.png', 'available'),
     (9,  'The Intelligent Investor', 'Benjamin Graham', '9780060555665', 'Finance', 'assets/images/book9.png', 'available'),
     (10, 'Personal Finance', 'Eric Tyson', '9781394197524', 'Finance', 'assets/images/book10.png', 'available'),

@@ -27,20 +27,50 @@ window.addEventListener('pageshow', function (event) {
 })();
 
 // "Change Icon" button: cycles the user and book icons in the status bar.
+// The chosen icon is remembered in the browser, so it survives searching,
+// changing page and coming back to the dashboard.
 (function () {
     const userIcons = ['👤', '🧑‍💻', '🎓', '⭐'];
     const bookIcons = ['📖', '📚', '📕', '📘'];
-    let idx = 0;
+    const STORAGE_KEY = 'libraryIconIndex';
 
     const btn = document.getElementById('changeIconBtn');
     const userEl = document.getElementById('userStatusIcon');
     const bookEl = document.getElementById('bookCatalogIcon');
 
-    if (btn && userEl && bookEl) {
-        btn.addEventListener('click', function () {
-            idx = (idx + 1) % userIcons.length;
-            userEl.textContent = userIcons[idx];
-            bookEl.textContent = bookIcons[idx];
-        });
+    if (!btn || !userEl || !bookEl) {
+        return;
     }
+
+    // Storage can be blocked (private mode), so every access is guarded.
+    function loadIndex() {
+        try {
+            const saved = parseInt(window.localStorage.getItem(STORAGE_KEY), 10);
+            return saved >= 0 && saved < userIcons.length ? saved : 0;
+        } catch (e) {
+            return 0;
+        }
+    }
+
+    function saveIndex(value) {
+        try {
+            window.localStorage.setItem(STORAGE_KEY, String(value));
+        } catch (e) {
+            // ignore: the icon simply is not remembered
+        }
+    }
+
+    function showIcons(value) {
+        userEl.textContent = userIcons[value];
+        bookEl.textContent = bookIcons[value];
+    }
+
+    let idx = loadIndex();
+    showIcons(idx);
+
+    btn.addEventListener('click', function () {
+        idx = (idx + 1) % userIcons.length;
+        showIcons(idx);
+        saveIndex(idx);
+    });
 })();
