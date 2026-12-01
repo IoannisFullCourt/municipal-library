@@ -22,6 +22,17 @@ The class includes/classes/Database.php tries these settings automatically:
    Other: 127.0.0.1 port 3306, user root, password root
 Database name: library_db. No manual configuration is needed for the defaults.
 
+IF THE APPLICATION DOES NOT OPEN OR DOES NOT CONNECT TO THE DATABASE
+The full database export is included here: prototype/database/library_db.sql
+It works on MySQL and on MariaDB (XAMPP, MAMP or any other server).
+Import it manually:
+1. Start Apache and MySQL/MariaDB.
+2. Open phpMyAdmin, do not select any database, and go to the Import tab.
+3. Choose database/library_db.sql and click Import.
+   It creates the database library_db, the 5 tables, the 2 roles and 20 books.
+4. If your MySQL uses a different port or root password than the defaults
+   above, change the PRESETS list at the top of includes/classes/Database.php.
+
 REGISTRATION CODES (from the assignment)
    Member:    MEMB2026
    Librarian: LIBR2026
