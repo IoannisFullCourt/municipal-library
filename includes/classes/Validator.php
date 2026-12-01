@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Server-side validation of the registration and login forms.
+ * Server-side validation of the registration, login and book forms.
  */
 class Validator
 {
@@ -71,6 +71,49 @@ class Validator
 
         if ($password === '') {
             $errors[] = 'Password is required.';
+        }
+
+        return $errors;
+    }
+
+    /**
+     * Validates the "add book" and "edit book" form of the librarian.
+     *
+     * @param array $data Keys: title, author, isbn, category (already trimmed;
+     *                    isbn already without spaces and hyphens).
+     * @return array<int, string> Error messages (empty array when valid).
+     */
+    public static function validateBook(array $data): array
+    {
+        $errors = [];
+
+        $title    = (string)($data['title'] ?? '');
+        $author   = (string)($data['author'] ?? '');
+        $isbn     = (string)($data['isbn'] ?? '');
+        $category = (string)($data['category'] ?? '');
+
+        if ($title === '') {
+            $errors[] = 'Title is required.';
+        } elseif (mb_strlen($title) > 150) {
+            $errors[] = 'Title can be at most 150 characters.';
+        }
+
+        if ($author === '') {
+            $errors[] = 'Author is required.';
+        } elseif (mb_strlen($author) > 100) {
+            $errors[] = 'Author can be at most 100 characters.';
+        }
+
+        if ($isbn === '') {
+            $errors[] = 'ISBN is required.';
+        } elseif (!preg_match('/^(\d{13}|\d{9}[\dXx])$/', $isbn)) {
+            $errors[] = 'ISBN must have 10 or 13 digits (hyphens and spaces are allowed).';
+        }
+
+        if ($category === '') {
+            $errors[] = 'Category is required.';
+        } elseif (mb_strlen($category) > 80) {
+            $errors[] = 'Category can be at most 80 characters.';
         }
 
         return $errors;

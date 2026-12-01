@@ -12,6 +12,32 @@ $email       = (string)($_SESSION['email'] ?? '');
 $roleName    = (string)($_SESSION['role_name'] ?? Auth::ROLE_MEMBER);
 $isLibrarian = Auth::hasRole(Auth::ROLE_LIBRARIAN);
 
+// A member pressed "Reserve" on a book (the form below sends a POST request here)
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Members only: a librarian who sends this request sees "Forbidden Action"
+    Auth::requireRole(Auth::ROLE_MEMBER);
+
+    try {
+        $reservations = new ReservationRepository(Database::getConnection());
+
+        if ($reservations->create($userId, (int)($_POST['book_id'] ?? 0))) {
+            setMessage('success', 'The book is reserved for you. You can see it in "My Loans & Reservations".');
+        } else {
+            setMessage('danger', 'Sorry, this book is not available any more.');
+        }
+    } catch (PDOException $e) {
+        setMessage('danger', 'A database error occurred. Nothing was changed.');
+    } catch (RuntimeException $e) {
+        setMessage('danger', 'Cannot connect to the database. Please try again later.');
+    }
+
+    // Redirect after POST: pressing F5 will not repeat the reservation.
+    // The search text and the category are kept.
+    $back = http_build_query($_GET);
+    header('Location: dashboard.php' . ($back !== '' ? '?' . $back : ''));
+    exit;
+}
+
 $searchQuery = trim((string)($_GET['q'] ?? ''));
 $selectedCat = trim((string)($_GET['category'] ?? 'all'));
 
@@ -41,7 +67,7 @@ $qParam = $searchQuery !== '' ? '&q=' . urlencode($searchQuery) : '';
 
 $pageTitle   = 'Dashboard - Municipal Library';
 $pageStyles  = ['login.css', 'dashboard.css'];
-$pageScripts = ['dashboard.js'];
+$pageScripts = ['dashboard.js' , 'sync.js'];
 $navActive   = 'dashboard';
 
 require __DIR__ . '/includes/header.php';
@@ -98,12 +124,14 @@ require __DIR__ . '/includes/header.php';
                     </span>
                     <span class="pill-badge-glass">
                         <span id="bookCatalogIcon">📖</span>
-                        <span>Available: <strong><?= $availableCount ?></strong> / <?= count($books) ?></span>
+                        <span data-live = "count">Available: <strong><?=$availableCount ?> </span>
                     </span>
                 </div>
 
                 <button type="button" id="changeIconBtn" class="btn-outline-custom py-2 px-3">Change Icon</button>
             </div>
+
+            <?php showMessage(); ?>
 
             <?php if ($feedbackMsg !== ''): ?>
                 <div class="alert alert-danger mb-4" role="alert"><?= e($feedbackMsg) ?></div>
@@ -132,7 +160,8 @@ require __DIR__ . '/includes/header.php';
                            class="cat-pill-link <?= $selectedCat === $cat ? 'active' : '' ?>"><?= e($cat) ?></a>
                     <?php endforeach; ?>
                 </div>
-
+                <!-- data-live: sync.js refreshes this part by itself (see assets/js/sync.js) -->
+               <div data-live = "books">
                 <?php if (empty($books)): ?>
                     <div class="p-4 rounded-3 text-center text-white">No books found.</div>
                 <?php else: ?>
@@ -151,6 +180,13 @@ require __DIR__ . '/includes/header.php';
                                 <div class="pt-2 d-flex align-items-center justify-content-between gap-2">
                                     <?php if ($status === 'available'): ?>
                                         <span class="badge text-bg-success">Available</span>
+                                        <?php if (!$isLibrarian): ?>
+                                            <!-- Only members see the Reserve button -->
+                                            <form method="post" action="dashboard.php?<?= e(http_build_query($_GET)) ?>" class="m-0">
+                                                <input type="hidden" name="book_id" value="<?= (int)$book['id'] ?>">
+                                                <button type="submit" class="btn-primary-custom border-0 px-3 py-2">Reserve</button>
+                                            </form>
+                                        <?php endif; ?>
                                     <?php elseif ($status === 'reserved'): ?>
                                         <span class="badge text-bg-warning">Reserved</span>
                                     <?php else: ?>
@@ -161,6 +197,7 @@ require __DIR__ . '/includes/header.php';
                         <?php endforeach; ?>
                     </div>
                 <?php endif; ?>
+                </div>
             </div>
         </div>
 

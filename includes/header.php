@@ -8,6 +8,9 @@
  *   bool   $useLeaflet  Load the Leaflet map stylesheet.
  *   string $navActive   Active menu item: 'dashboard', 'catalog' or 'loans'.
  *   bool   $showAboutLink  Show the "About Us" link (public home page).
+ *
+ * For a logged-in user the <body> gets the class "app-body"; mobile.css uses it to
+ * turn the menu into a bar at the bottom of the phone screen.
  */
 $pageTitle  = $pageTitle ?? 'Municipal Library';
 $pageStyles = $pageStyles ?? [];
@@ -30,7 +33,10 @@ $useLeaflet = $useLeaflet ?? false;
         <link rel="stylesheet" href="assets/css/<?= e($cssFile) ?>?v=<?= ASSET_VERSION ?>">
     <?php endforeach; ?>
     <link rel="stylesheet" href="assets/css/responsive.css?v=<?= ASSET_VERSION ?>">
+    <!-- Part B: mobile-first rules. Loaded last, so they win over the older styles.
+         The number after "?v=" changes when the file changes, so the browser never shows an old copy. -->
+    <link rel="stylesheet" href="assets/css/mobile.css?v=<?= filemtime(__DIR__ . '/../assets/css/mobile.css') ?>">
 </head>
-<body>
+<body<?= Auth::isLoggedIn() ? ' class="app-body"' : '' ?>>
     <div class="main-wrapper">
         <?php require __DIR__ . '/navbar.php'; ?>

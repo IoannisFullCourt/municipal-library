@@ -3,7 +3,7 @@
  * Shared navigation bar with a different menu per user state:
  *   - visitor   : Home (+ About Us on the home page)
  *   - member    : Dashboard, My Loans & Reservations, Log Out
- *   - librarian : Dashboard, Catalog Management, Log Out
+ *   - librarian : Dashboard, Catalog Management, Reservations & Loans, Log Out
  */
 $navActive     = $navActive ?? '';
 $showAboutLink = $showAboutLink ?? false;
@@ -17,6 +17,7 @@ $navLibrarian  = Auth::hasRole(Auth::ROLE_LIBRARIAN);
             <a href="dashboard.php" class="<?= $navActive === 'dashboard' ? 'active' : '' ?>">Dashboard</a>
             <?php if ($navLibrarian): ?>
                 <a href="librarian_catalog.php" class="<?= $navActive === 'catalog' ? 'active' : '' ?>">Catalog Management</a>
+                <a href="librarian_loans.php" class="<?= $navActive === 'circulation' ? 'active' : '' ?>">Reservations &amp; Loans</a>
             <?php else: ?>
                 <a href="member_loans.php" class="<?= $navActive === 'loans' ? 'active' : '' ?>">My Loans &amp; Reservations</a>
             <?php endif; ?>
