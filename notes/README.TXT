@@ -28,7 +28,8 @@ Both roles
 HOW TO RUN (XAMPP or MAMP)
 1. Copy the folder "prototype" into the web root (htdocs/prototype).
 2. Start Apache and MySQL/MariaDB.
-3. Database: on the first page load the application creates the database
+3. Database: the first time a page needs the database (for example when the
+   first account is registered), the application creates the database
    "library_db" automatically (tables, the two roles and 20 books) from
    prototype/database/library_db.sql, as long as MySQL/MariaDB is running.
    Manual alternative: open phpMyAdmin, select the server (no database

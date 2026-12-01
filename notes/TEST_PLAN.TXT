@@ -1,0 +1,139 @@
+MUNICIPAL LIBRARY - PART B - TEST PLAN AND RESULTS
+Student: Ioannis Dimitrios Al Ouanli Kalathas (AM 3233735)
+
+HOW THE TESTS WERE DONE
+- Manual tests on the local server (MAMP), date 2026-12-01. While testing, the
+  folder was called prototype_b; it is submitted with the name "prototype".
+- Two sessions at the same time: a normal Safari window (Member) and a Safari
+  private window (Librarian). A private window has its own login, so the two
+  roles do not mix.
+- Mobile simulation: a narrow browser window of about 390 px (phone size).
+- Real phone: the same site opened on a phone on the same Wi-Fi network,
+  using the address http://<computer IP>:8888/<folder>/.
+
+SUMMARY: 20 tests, 20 PASS, 0 FAIL.
+
+------------------------------------------------------------------------
+A. ROLES (RBAC)
+------------------------------------------------------------------------
+[T01] A Member opens a Librarian page
+  Steps:    Logged in as Member, type .../librarian_loans.php in the address bar.
+  Expected: "Forbidden Action" page (HTTP 403).
+  Result:   PASS
+
+[T02] A Librarian opens a Member page
+  Steps:    Logged in as Librarian, type .../member_loans.php in the address bar.
+  Expected: "Forbidden Action" page (HTTP 403).
+  Result:   PASS
+
+[T03] No login
+  Steps:    In a private window without login, open .../dashboard.php.
+  Expected: The user is sent to the login page.
+  Result:   PASS
+
+------------------------------------------------------------------------
+B. MEMBER
+------------------------------------------------------------------------
+[T04] Reserve a book
+  Steps:    On the Dashboard press "Reserve" on an Available book.
+  Expected: Success message. The book becomes "Reserved". It appears in
+            "My reservations" with its reservation number (#).
+  Result:   PASS
+
+[T05] No double reservation
+  Steps:    Look at a book that is already Reserved.
+  Expected: It has no "Reserve" button.
+  Result:   PASS
+
+[T06] Cancel a reservation
+  Steps:    In "My reservations" press "Cancel reservation" and confirm.
+  Expected: The browser asks "Are you sure?". The reservation disappears and
+            the book is "Available" again.
+  Result:   PASS
+
+[T07] My loans
+  Steps:    Open "My Loans & Reservations" after the librarian registered a loan.
+  Expected: The book is listed with "Borrowed on", "Return by" and the days left.
+  Result:   PASS
+
+[T08] Loan history
+  Steps:    Open "Loan history" after the librarian registered a return.
+  Expected: The returned book is listed with the borrow date and return date.
+  Result:   PASS
+
+------------------------------------------------------------------------
+C. LIBRARIAN
+------------------------------------------------------------------------
+[T09] Add a book with a photo
+  Steps:    In Catalog Management fill the form, choose a photo, press Add.
+  Expected: Success message. The book is in the list and in the members' catalog.
+            The photo is saved in assets/images (name bookN).
+  Result:   PASS
+
+[T10] Add a book without a photo
+  Steps:    Fill the form but choose no photo, press Add.
+  Expected: Error message. The book is not added.
+  Result:   PASS
+
+[T11] Duplicate ISBN or title
+  Steps:    Add a book with an ISBN that already exists, then one with a title
+            that already exists.
+  Expected: Error message in both cases. Nothing is added.
+  Result:   PASS
+
+[T12] Edit a book
+  Steps:    Press "Edit" on a book, change the title, save.
+  Expected: The new title is shown in the list.
+  Result:   PASS
+
+[T13] Delete a book
+  Steps:    Press "Delete" on a new book that was never borrowed.
+  Expected: The book is deleted. (A book with loan history cannot be deleted:
+            the application shows a message and nothing is lost.)
+  Result:   PASS
+
+[T14] Search in the catalog list
+  Steps:    Type part of a title or author in the Search box.
+  Expected: Only the matching books are shown.
+  Result:   PASS
+
+[T15] Register a loan
+  Steps:    In "Reservations & Loans" press "Register loan" (14 days) on a
+            reservation.
+  Expected: The reservation is removed from the list. The book is "Borrowed".
+            The member sees it in "My loans" with the return date.
+  Result:   PASS
+
+[T16] Register a return
+  Steps:    In "Books on loan" press "Register return" and confirm.
+  Expected: The book is "Available" again in the members' Dashboard.
+  Result:   PASS
+
+------------------------------------------------------------------------
+D. DATA SYNCHRONISATION
+------------------------------------------------------------------------
+[T17] Automatic refresh
+  Steps:    Member has the Dashboard open. The Librarian registers a return.
+            The Member does not press anything.
+  Expected: Within 10 seconds the book changes to "Available" (with the
+            "Reserve" button) without reloading the page.
+  Result:   PASS
+
+------------------------------------------------------------------------
+E. MOBILE
+------------------------------------------------------------------------
+[T18] Phone-size window (390 px)
+  Steps:    Open the pages as Member and as Librarian in a narrow window.
+  Expected: The menu is a bar at the bottom of the screen with icons.
+            No sideways scrolling. Buttons are easy to tap.
+  Result:   PASS
+
+[T19] Real phone
+  Steps:    Open http://<computer IP>:8888/<folder>/ on a phone, log in.
+  Expected: Same as T18. All the functions work.
+  Result:   PASS
+
+[T20] Big screen (768 px or wider)
+  Steps:    Make the window wide.
+  Expected: The menu goes back to the top, as in Part A.
+  Result:   PASS

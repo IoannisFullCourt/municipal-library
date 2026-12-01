@@ -124,7 +124,7 @@ require __DIR__ . '/includes/header.php';
                     </span>
                     <span class="pill-badge-glass">
                         <span id="bookCatalogIcon">📖</span>
-                        <span data-live = "count">Available: <strong><?=$availableCount ?> </span>
+                        <span data-live="count">Available: <strong><?= $availableCount ?></strong> / <?= count($books) ?></span>
                     </span>
                 </div>
 
