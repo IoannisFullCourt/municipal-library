@@ -24,7 +24,7 @@ class BookRepository
      */
     public function getCategories(): array
     {
-        $stmt = $this->pdo->query('SELECT DISTINCT category FROM books ORDER BY category ASC');
+        $stmt = $this->pdo->query('SELECT DISTINCT category FROM books WHERE is_deleted = 0 ORDER BY category ASC');
 
         return $stmt->fetchAll(PDO::FETCH_COLUMN);
     }
@@ -39,7 +39,7 @@ class BookRepository
      */
     public function search(string $searchQuery, string $category): array
     {
-        $sql    = 'SELECT id, title, author, isbn, category, image_path, status FROM books WHERE 1=1';
+        $sql    = 'SELECT id, title, author, isbn, category, image_path, status FROM books WHERE is_deleted = 0';
         $params = [];
 
         if ($searchQuery !== '') {
@@ -73,7 +73,7 @@ class BookRepository
     public function findById(int $id): ?array
     {
         $stmt = $this->pdo->prepare(
-            'SELECT id, title, author, isbn, category, image_path, status FROM books WHERE id = :id'
+            'SELECT id, title, author, isbn, category, image_path, status FROM books WHERE id = :id AND is_deleted = 0 '
         );
         $stmt->execute(['id' => $id]);
         $row = $stmt->fetch();
@@ -91,7 +91,7 @@ class BookRepository
      */
     public function findByIsbn(string $isbn, int $exceptId = 0): ?array
     {
-        $stmt = $this->pdo->prepare('SELECT id, title FROM books WHERE isbn = :isbn AND id <> :id LIMIT 1');
+        $stmt = $this->pdo->prepare('SELECT id, title FROM books WHERE isbn = :isbn AND id <> :id AND is_deleted = 0 LIMIT 1');
         $stmt->execute(['isbn' => $isbn, 'id' => $exceptId]);
         $row = $stmt->fetch();
 
@@ -107,7 +107,7 @@ class BookRepository
      */
     public function findByTitle(string $title, int $exceptId = 0): ?array
     {
-        $stmt = $this->pdo->prepare('SELECT id, title FROM books WHERE title = :title AND id <> :id LIMIT 1');
+        $stmt = $this->pdo->prepare('SELECT id, title FROM books WHERE title = :title AND id <> :id AND is_deleted = 0 LIMIT 1');
         $stmt->execute(['title' => $title, 'id' => $exceptId]);
         $row = $stmt->fetch();
 
@@ -164,17 +164,30 @@ class BookRepository
 
     /**
      * Deletes a book, but only when it is available (not reserved or borrowed).
-     * If the book appears in old reservations or loans, the database refuses
-     * (foreign key) and a PDOException with code 23000 is thrown.
+     *
+     * A book that was never reserved or borrowed is really deleted. If the book
+     * appears in old reservations or loans, the database refuses (foreign key,
+     * code 23000), because the history needs the row. Then the book is only
+     * hidden (is_deleted = 1): no page shows it any more, the history stays.
      *
      * @param int $id Book id.
-     * @return bool True if the book was deleted, false if it was not available.
+     * @return bool True if the book was deleted or hidden, false if it was not available.
      */
-    public function delete(int $id): bool
+    public function delete(int $id) : bool 
     {
-        $stmt = $this->pdo->prepare("DELETE FROM books WHERE id = :id AND status = 'available'");
+        try{
+            $stmt = $this->pdo->prepare('DELETE FROM books WHERE id = :id AND  status = "available" AND is_deleted = 0');
+        
         $stmt->execute(['id' => $id]);
-
-        return $stmt->rowCount() === 1;
+        return $stmt->rowCount() ===1;}
+        catch(PDOException $e){
+            if($e->getCode() !== '23000'){
+                throw $e;
+            }
+        }
+     // The book has history: hide it instead of deleting it
+     $stmt = $this->pdo->prepare('UPDATE books SET is_deleted = 1 WHERE id = :id AND status = "available" AND is_deleted = 0');
+     $stmt->execute(['id' => $id]);
+     return $stmt->rowCount() === 1;
     }
 }

@@ -13,7 +13,8 @@ Member
 Librarian
   - Catalog Management: add, edit and delete books; the cover photo is chosen
     from the computer and saved in assets/images; duplicate ISBN or title is
-    refused; search box for the book list.
+    refused; search box for the book list. A book with loan or reservation
+    history is hidden (not erased), so the history is not lost.
   - Reservations & Loans: see the member reservations, register a loan
     (7, 14, 21 or 28 days), register a return.
 Both roles

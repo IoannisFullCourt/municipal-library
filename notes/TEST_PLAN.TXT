@@ -87,9 +87,11 @@ C. LIBRARIAN
   Result:   PASS
 
 [T13] Delete a book
-  Steps:    Press "Delete" on a new book that was never borrowed.
-  Expected: The book is deleted. (A book with loan history cannot be deleted:
-            the application shows a message and nothing is lost.)
+  Steps:    Press "Delete" on a new book that was never borrowed, then on a
+            book that was borrowed before and is available again.
+  Expected: Both books disappear from the catalog and from the member dashboard.
+            The second one is only hidden (is_deleted = 1), so the loan history
+            of the members still shows its title.
   Result:   PASS
 
 [T14] Search in the catalog list

@@ -54,6 +54,7 @@ class Database
         foreach (self::PRESETS as $preset) {
             try {
                 self::$pdo = new PDO(self::dsn($preset['port'], true), self::DB_USER, $preset['password'], $options);
+                self::upgradeSchema(self::$pdo); // adds books.is_deleted to old databases
                 return self::$pdo;
             } catch (PDOException $e) {
                 // try the next preset
@@ -77,6 +78,24 @@ class Database
         throw new RuntimeException(
             'Unable to connect to MySQL/MariaDB. Check that the database service is running (MAMP/XAMPP).'
         );
+    }
+ /**
+     * Old copies of library_db (made before the "Delete" change) have no
+     * books.is_deleted column. This adds it once, so the code works with any copy.
+     *
+     * @param PDO $pdo Connection to library_db.
+     * @return void
+     */
+    private static function upgradeSchema(PDO $pdo): void
+    {
+        try {
+            $found = $pdo->query("SHOW COLUMNS FROM books LIKE 'is_deleted'")->fetch();
+            if (!$found) {
+                $pdo->exec("ALTER TABLE books ADD COLUMN is_deleted TINYINT(1) NOT NULL DEFAULT 0 AFTER  status");
+            }
+        } catch (PDOException $e) {
+            throw new RuntimeException('Error occurred while upgrading the schema.', 0, $e);
+        }
     }
 
     /**

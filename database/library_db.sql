@@ -63,6 +63,8 @@ CREATE TABLE IF NOT EXISTS `books` (
     `category` VARCHAR(80) NOT NULL DEFAULT 'General',
     `image_path` VARCHAR(255) NOT NULL DEFAULT 'assets/images/book1.png',
     `status` ENUM('available', 'reserved', 'borrowed') NOT NULL DEFAULT 'available',
+    -- 1 = hidden by "Delete" (the book has history, so its row must stay)
+    `is_deleted` TINYINT(1) NOT NULL DEFAULT 0,
     PRIMARY KEY (`id`),
     KEY `idx_books_isbn` (`isbn`),
     KEY `idx_books_category` (`category`),

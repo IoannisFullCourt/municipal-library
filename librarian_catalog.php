@@ -37,11 +37,7 @@ try {
                     setMessage('danger', 'The book was not deleted: it is reserved or borrowed (or it does not exist).');
                 }
             } catch (PDOException $e) {
-                // 23000 = the book is used by old reservations or loans
-                $reason = $e->getCode() === '23000'
-                    ? 'The book has reservation or loan history, so it cannot be deleted.'
-                    : 'A database error occurred. Nothing was changed.';
-                setMessage('danger', $reason);
+                  setMessage('danger', 'A database error occurred. Nothing was changed.');
             }
 
             header('Location: librarian_catalog.php');

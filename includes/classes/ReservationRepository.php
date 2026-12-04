@@ -37,7 +37,7 @@ class ReservationRepository
         $this->pdo->beginTransaction();
 
         try {
-            $stmt = $this->pdo->prepare("UPDATE books SET status = 'reserved' WHERE id = :id AND status = 'available'");
+            $stmt = $this->pdo->prepare("UPDATE books SET status = 'reserved' WHERE id = :id AND status = 'available' AND is_deleted = 0");
             $stmt->execute(['id' => $bookId]);
 
             if ($stmt->rowCount() !== 1) {
